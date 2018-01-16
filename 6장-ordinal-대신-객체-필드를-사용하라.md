@@ -74,6 +74,8 @@ public enum ExtendedOperation implements Operation{
     }
 }
 ```
+----
+
 - 한정적 자료형 토큰을 사용한 확장된 Enum자료형의 사용 예
 ```java
 public class EnumTest {
@@ -96,6 +98,7 @@ public class EnumTest {
 */
 ```
 ----
+
 - 한정적 와일드카드 자료형을 사용한 확장된 Enum자료형의 사용 예
 ```java
 public class EnumTest {
@@ -115,5 +118,11 @@ public class EnumTest {
 2.000000 % 4.000000 = 2.000000
 */
 ```<br>
-*결론*
+- 결론
 계승 가능 enum자료형은 만들 수 없으나, 인터페이스를 만들고 그 인터페이스를 구현하는 기본 enum 자료형을 만들면 계승 가능 enum 자료형을 흉내 낼 수 있다.
+
+# 규칙 35 작명 패턴 대신 어노테이션을 사용하라
+
+# 규칙 36 Override 어노테이션은 일관되게 사용하라
+- 상위 자료형에 선언된 메서드 재정의 시 Override어노테이션을 붙이면 많은 오류를 막을 수 있다.
+- 비 abstract클래스에서 상위 클래스의 abstract메서드 재정의시 Override어노테이션을 붙이지 않아도 된다.
