@@ -95,6 +95,7 @@ public class EnumTest {
 2.000000 % 4.000000 = 2.000000
 */
 ```
+----
 - 한정적 와일드카드 자료형을 사용한 확장된 Enum자료형의 사용 예
 ```java
 public class EnumTest {
