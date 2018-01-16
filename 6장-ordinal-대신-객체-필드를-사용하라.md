@@ -49,7 +49,8 @@ public enum BasicOperation implements Operation {
   }
 }
 ```
-
+- BasicOperation은 enum 자료형이라 계승할 수 없지만 Operation은 인터페이스라 확장이 가능하다.
+- 새로 만든 연산들은 기존 연산들이 쓰였던 곳에는 어디든 사용할 수 있다.
 ```java
 public enum ExtendedOperation implements Operation{
     EXP("^") {
@@ -73,3 +74,45 @@ public enum ExtendedOperation implements Operation{
     }
 }
 ```
+- 한정적 자료형 토큰을 사용한 확장된 Enum자료형의 사용 예
+```java
+public class EnumTest {
+    public static void main(String[] args) {
+        double x = Double.parseDouble(args[0]);
+        double y = Double.parseDouble(args[1]);
+        test(ExtendedOperation.class, x, y);
+    }
+    private static <T extends Enum<T> & Operation> void test(
+            Class<T> opSet, double x, double y) {
+        for(Operation op : opSet.getEnumConstants()) {
+            System.out.printf("%f %s %f = %f%n"
+                    ,x, op, y, op.apply(x, y));
+        }
+    }
+}
+/* 실행 결과(x = 2, y = 4)
+2.000000 ^ 4.000000 = 16.000000
+2.000000 % 4.000000 = 2.000000
+*/
+```
+- 한정적 와일드카드 자료형을 사용한 확장된 Enum자료형의 사용 예
+```java
+public class EnumTest {
+    public static void main(String[] args) {
+        double x = Double.parseDouble(args[0]);
+        double y = Double.parseDouble(args[1]);
+        test(Arrays.asList(ExtendedOperation.values()), x, y);
+    }
+    private static void test(Collection<? extends Operation> opSet, double x, double y) {
+        for(Operation op : opSet) {
+            System.out.printf("%f %s %f = %f%n", x, op, y, op.apply(x, y));
+        }
+    }
+}
+/* 실행 결과(x = 2, y = 4)
+2.000000 ^ 4.000000 = 16.000000
+2.000000 % 4.000000 = 2.000000
+*/
+```<br>
+*결론*
+계승 가능 enum자료형은 만들 수 없으나, 인터페이스를 만들고 그 인터페이스를 구현하는 기본 enum 자료형을 만들면 계승 가능 enum 자료형을 흉내 낼 수 있다.
