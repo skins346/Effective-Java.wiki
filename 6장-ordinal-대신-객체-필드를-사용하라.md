@@ -136,6 +136,7 @@ public class EnumTest {
 public interface Serializable {
 }
 ```
+----
 **표식 인터페이스 vs 표식 어노테이션**
 1. (+) interface는 자료형, annotation은 그렇지 않다
 - 에러를 컴파일 시점에 확인 가능 (checkedException)
@@ -163,6 +164,7 @@ public final void writeObject(Object obj) throws IOException {
 3. (-) 한 번 구현 후, 새로운 메서드 추가가 어려움
 - 인터페이스라는 것이 public으로 공개가 되고 나면 수정이 거의 어려움 (규칙 18)
 
+----
 **그렇면 언제 각각을 사용해야되냐?**
 - 클래스/인터페이스 외 요소에 적용해야 할 때 -> annotation
 - marker에 더 많은 정보(메서드가 아닐까?)를 추가할 가능성이 있을 때 -> annotation
