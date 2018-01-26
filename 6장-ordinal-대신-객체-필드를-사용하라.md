@@ -165,6 +165,5 @@ public final void writeObject(Object obj) throws IOException {
 - 인터페이스라는 것이 public으로 공개가 되고 나면 수정이 거의 어려움 (규칙 18)
 
 ----
-**그렇면 언제 각각을 사용해야되냐?**
-- 클래스/인터페이스 외 요소에 적용해야 할 때 -> annotation
-- marker에 더 많은 정보(메서드가 아닐까?)를 추가할 가능성이 있을 때 -> annotation
+**결론**
+상황에 맞게 표식 어노테이션, 표식 인터페이스를 적절히 사용해~
