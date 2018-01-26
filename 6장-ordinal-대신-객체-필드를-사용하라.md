@@ -117,12 +117,52 @@ public class EnumTest {
 2.000000 ^ 4.000000 = 16.000000
 2.000000 % 4.000000 = 2.000000
 */
-```<br>
-- 결론
-계승 가능 enum자료형은 만들 수 없으나, 인터페이스를 만들고 그 인터페이스를 구현하는 기본 enum 자료형을 만들면 계승 가능 enum 자료형을 흉내 낼 수 있다.
+```
+- 결론<br>
+계승 가능 enum자료형은 만들 수 없으나, 인터페이스를 만들고 그 인터페이스를 구현하는 기본 enum 자료형을 만들면 계승 가능 enum 자료형을 흉내 낼 수 있다.<br>
 
 # 규칙 35 작명 패턴 대신 어노테이션을 사용하라
 
 # 규칙 36 Override 어노테이션은 일관되게 사용하라
 - 상위 자료형에 선언된 메서드 재정의 시 Override어노테이션을 붙이면 많은 오류를 막을 수 있다.
 - 비 abstract클래스에서 상위 클래스의 abstract메서드 재정의시 Override어노테이션을 붙이지 않아도 된다.
+
+# 규칙 37 자료형을 정의할 때 표식 인터페이스를 사용하라
+**표식 인터페이스란**
+- 아무런 메서드도 선언하지 않는 인터페이스
+- 해당 인터페이스를 구현한 클래스는 어떠한 속성을 만족한다는 사실을 명시
+- ex. java.io.Serializable
+```java
+public interface Serializable {
+}
+```
+**표식 인터페이스 vs 표식 어노테이션**
+1. (+) interface는 자료형, annotation은 그렇지 않다
+- 에러를 컴파일 시점에 확인 가능 (checkedException)
+- ex. java.io.ObjectOutputStream
+```java
+public final void writeObject(Object obj) throws IOException {
+  if (enableOverride) {
+      writeObjectOverride(obj);
+      return;
+  }
+  try {
+      writeObject0(obj, false);
+  } catch (IOException ex) {
+      if (depth == 0) {
+          writeFatalException(ex);
+      }
+      throw ex;
+  }
+}
+```
+2. (+) 적용 범위를 좀 더 세밀하게 지정 가능
+- 특정 인터페이스를 구현한 클래스만 표시하고 싶을 때
+- 해당 인터페이스를 구현했는지만 확인하면 됨
+
+3. (-) 한 번 구현 후, 새로운 메서드 추가가 어려움
+- 인터페이스라는 것이 public으로 공개가 되고 나면 수정이 거의 어려움 (규칙 18)
+
+**그렇면 언제 각각을 사용해야되냐?**
+- 클래스/인터페이스 외 요소에 적용해야 할 때 -> annotation
+- marker에 더 많은 정보(메서드가 아닐까?)를 추가할 가능성이 있을 때 -> annotation
