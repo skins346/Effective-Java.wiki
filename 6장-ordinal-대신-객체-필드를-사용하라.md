@@ -170,3 +170,7 @@ public final void writeObject(Object obj) throws IOException {
 ----
 **결론**
 - 상황에 맞게 표식 어노테이션, 표식 인터페이스를 적절히 사용해~
+
+# 규칙 38
+
+# 규칙 39
