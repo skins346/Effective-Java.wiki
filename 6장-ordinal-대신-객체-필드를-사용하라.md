@@ -138,6 +138,9 @@ public interface Serializable {
 ```
 ----
 **표식 인터페이스 vs 표식 어노테이션**
+- 아래 내용에서 (+),(-)의  의미
+- 표식 인터페이스의 장점:(+)
+- 표식 인터페이스의 단점:(-)
 1. (+) interface는 자료형, annotation은 그렇지 않다
 - 에러를 컴파일 시점에 확인 가능 (checkedException)
 - ex. java.io.ObjectOutputStream
